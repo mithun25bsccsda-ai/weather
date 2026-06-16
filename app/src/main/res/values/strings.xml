@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">weather app</string>
+    <string name="weather_city">City: %1$s</string>
+    <string name="weather_temp">Temperature: %1$.1f°C</string>
+    <string name="weather_humidity">Humidity: %1$d%%</string>
+    <string name="weather_pressure">Pressure: %1$d hPa</string>
+    <string name="weather_condition">Condition: %1$s</string>
+    <string name="weather_wind">Wind Speed: %1$.1f m/s</string>
+    <string name="error_city_empty">Please enter a city name</string>
+    <string name="error_parsing">Error parsing weather data</string>
+    <string name="error_fetching">Error fetching weather: %1$s</string>
+</resources>
