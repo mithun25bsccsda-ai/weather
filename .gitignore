@@ -1,6 +1,7 @@
 *.iml
 .gradle
 /local.properties
+# End of gitignore
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -13,3 +14,4 @@
 .externalNativeBuild
 .cxx
 local.properties
+# End of gitignore

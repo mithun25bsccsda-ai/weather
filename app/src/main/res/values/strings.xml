@@ -9,4 +9,5 @@
     <string name="error_city_empty">Please enter a city name</string>
     <string name="error_parsing">Error parsing weather data</string>
     <string name="error_fetching">Error fetching weather: %1$s</string>
+    <string name="hint_enter_city">Enter the city name</string>
 </resources>

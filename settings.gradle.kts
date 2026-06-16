@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "weather app"
 include(":app")
+// End of settings
  

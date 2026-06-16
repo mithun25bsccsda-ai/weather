@@ -1,6 +1,5 @@
 package com.example.weatherapp;
 
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -58,11 +57,7 @@ public class MainActivity extends AppCompatActivity {
     private void getWeatherInfo(String cityName) {
         String encodedCity;
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                encodedCity = URLEncoder.encode(cityName, StandardCharsets.UTF_8.name());
-            } else {
-                encodedCity = URLEncoder.encode(cityName, "UTF-8");
-            }
+            encodedCity = URLEncoder.encode(cityName, StandardCharsets.UTF_8.name());
         } catch (UnsupportedEncodingException e) {
             Log.e(TAG, "Encoding error", e);
             encodedCity = cityName;
@@ -105,7 +100,16 @@ public class MainActivity extends AppCompatActivity {
                     }
                 },
                 error -> {
-                    String message = error.getMessage() != null ? error.getMessage() : "Unknown error";
+                    String message = "Unknown error";
+                    if (error.networkResponse != null) {
+                        if (error.networkResponse.statusCode == 404) {
+                            message = "City not found";
+                        } else {
+                            message = "Error code: " + error.networkResponse.statusCode;
+                        }
+                    } else if (error.getMessage() != null) {
+                        message = error.getMessage();
+                    }
                     Toast.makeText(MainActivity.this, getString(R.string.error_fetching, message), Toast.LENGTH_SHORT).show();
                 });
 
